@@ -1,0 +1,45 @@
+{
+ "_note": "Curated TEST explanations copied from the frontend demo data. They still get the fixed disclaimer appended by the server.",
+ "entries": {
+  "medicine|metformin": {
+   "en": "Metformin helps keep blood sugar levels steady in people with type 2 diabetes. It is usually taken with or after meals to keep your stomach comfortable.",
+   "hi": "Metformin टाइप 2 डायबिटीज़ में ब्लड शुगर को नियंत्रित रखने में मदद करती है। पेट को आराम रखने के लिए इसे आमतौर पर खाने के साथ या बाद में लिया जाता है।",
+   "bn": "Metformin টাইপ ২ ডায়াবেটিসে রক্তের শর্করা নিয়ন্ত্রণে রাখতে সাহায্য করে। পেটের অস্বস্তি এড়াতে এটি সাধারণত খাবারের সাথে বা পরে খাওয়া হয়।"
+  },
+  "medicine|amlodipine": {
+   "en": "Amlodipine relaxes blood vessels so blood flows more easily, helping keep blood pressure in a healthy range. Take it around the same time each day.",
+   "hi": "Amlodipine रक्त नलिकाओं को आराम देती है जिससे रक्तचाप सामान्य बना रहता है। इसे रोज़ एक ही समय पर लेना अच्छा होता है।",
+   "bn": "Amlodipine রক্তনালীকে শিথিল করে রক্তচাপ নিয়ন্ত্রণে রাখতে সাহায্য করে। প্রতিদিন একই সময়ে এটি খাওয়া ভালো।"
+  },
+  "medicine|pantoprazole": {
+   "en": "Pantoprazole lowers excess acid in the stomach to ease heartburn, gas, or acidity. It works best when taken before breakfast.",
+   "hi": "Pantoprazole पेट में ज़्यादा एसिड बनने को कम करती है जिससे जलन और गैस में आराम मिलता है। इसे सुबह नाश्ते से पहले लेना सबसे अच्छा होता है।",
+   "bn": "Pantoprazole পাকস্থলীর অতিরিক্ত অ্যাসিড কমিয়ে বুকজ্বালা ও গ্যাস থেকে আরাম দেয়। সকালের নাস্তার আগে খেলে এটি সবচেয়ে ভালো কাজ করে।"
+  },
+  "medicine|paracetamol": {
+   "en": "Paracetamol helps bring down fever and relieves mild to moderate pain like headache or body ache. Avoid taking more than the dose written on your prescription.",
+   "hi": "Paracetamol बुखार कम करने और सिरदर्द या बदन दर्द से राहत देने में मदद करती है। पर्चे में लिखी खुराक से अधिक न लें।",
+   "bn": "Paracetamol জ্বর কমাতে এবং মাথাব্যথা বা গায়ে ব্যথা উপশমে সাহায্য করে। প্রেসক্রিপশনে লেখা মাত্রার বেশি খাবেন না।"
+  },
+  "medicine|amoxicillin": {
+   "en": "Amoxicillin is an antibiotic used to treat bacterial infections like throat or ear infections. If you have a Penicillin allergy, check with your doctor before taking it.",
+   "hi": "Amoxicillin एक एंटीबायोटिक है जो बैक्टीरिया के संक्रमण जैसे गले के संक्रमण में दी जाती है। यदि आपको Penicillin से एलर्जी है तो लेने से पहले डॉक्टर से पूछें।",
+   "bn": "Amoxicillin একটি অ্যান্টিবায়োটিক যা গলা বা কানের ব্যাকটেরিয়াজনিত সংক্রমণে ব্যবহৃত হয়। আপনার Penicillin অ্যালার্জি থাকলে খাওয়ার আগে ডাক্তারের সাথে কথা বলুন।"
+  },
+  "report_value|hba1c": {
+   "en": "Blood sugar and HbA1c show how much sugar is in your blood (HbA1c reflects your 3-month average). Your doctor uses this to guide food and medicine plans.",
+   "hi": "ब्लड शुगर और HbA1c बताते हैं कि आपके खून में शुगर कितनी है (HbA1c पिछले 3 महीनों का औसत दिखाता है)। डॉक्टर इसके आधार पर दवा और आहार तय करते हैं।",
+   "bn": "ব্লাড সুগার এবং HbA1c রক্তে শর্করার পরিমাণ দেখায় (HbA1c গত ৩ মাসের গড় দেখায়)। আপনার ডাক্তার এর ওপর ভিত্তি করে খাবার ও ওষুধের পরামর্শ দেন।"
+  },
+  "report_value|hemoglobin": {
+   "en": "Hemoglobin carries oxygen in your red blood cells. A slightly low level can sometimes make you feel tired, and your doctor can advise simple diet or supplement steps.",
+   "hi": "हीमोग्लोबिन लाल रक्त कोशिकाओं में ऑक्सीजन ले जाता है। कम होने पर थकान महसूस हो सकती है; डॉक्टर सरल आहार या सप्लीमेंट बता सकते हैं।",
+   "bn": "হিমোগ্লোবিন রক্তকণিকায় অক্সিজেন বহন করে। এর মাত্রা কম হলে শরীর দুর্বল লাগতে পারে; ডাক্তার সহজ খাবার বা আয়রনের পরামর্শ দিতে পারেন।"
+  },
+  "report_value|cholesterol": {
+   "en": "Cholesterol values show fats in the blood. Keeping LDL lower and HDL healthy helps support your heart and blood vessels over time.",
+   "hi": "कोलेस्ट्रॉल खून में मौजूद चर्बी के स्तर को दिखाता है। LDL को कम और HDL को अच्छा रखना दिल के स्वास्थ्य में मदद करता है।",
+   "bn": "কোলেস্টেরল রক্তের চর্বির মাত্রা দেখায়। LDL কম রাখা এবং HDL ভালো রাখা হৃদযন্ত্রের সুস্থতায় সাহায্য করে।"
+  }
+ }
+}

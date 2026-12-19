@@ -1,0 +1,28 @@
+{
+ "pharmacies": [
+  {
+   "id": "ph-1",
+   "name": "Apollo Wellness Pharmacy (Demo)",
+   "distanceKm": 0.6,
+   "phone": "+91 98300 11223",
+   "openNow": true,
+   "address": "Park Street, Kolkata"
+  },
+  {
+   "id": "ph-2",
+   "name": "City Care Medicos (Demo)",
+   "distanceKm": 1.4,
+   "phone": "+91 98300 44556",
+   "openNow": true,
+   "address": "Salt Lake Sector 1, Kolkata"
+  },
+  {
+   "id": "ph-3",
+   "name": "Jan Aushadhi Kendra (Demo)",
+   "distanceKm": 2.1,
+   "phone": "+91 98300 77889",
+   "openNow": false,
+   "address": "Ballygunge, Kolkata"
+  }
+ ]
+}

@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dawa Diary · Continuity of Care Across Hospitals (PS-01)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #122136;
+      --muted: #52647d;
+      --primary: #1a66cc;
+      --primary-dark: #134d9c;
+      --border: #d9e2ef;
+      --ok-bg: #e8f7ee;
+      --ok-ink: #126135;
+      --warn-bg: #fff5e5;
+      --warn-ink: #8a4b00;
+      --danger-bg: #fdebec;
+      --danger-ink: #991b1b;
+      --mem-bg: #eef2ff;
+      --mem-ink: #3730a3;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(120deg, #0f3d7a, #1a66cc);
+      color: #fff;
+      padding: 16px 20px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .head-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    header h1 { margin: 0; font-size: 1.3rem; }
+    header p { margin: 4px 0 0; opacity: .9; font-size: .88rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.3);
+    }
+    .badge.ok { background: #15803d; border-color: #22c55e; }
+    .badge.bad { background: #b91c1c; border-color: #f87171; }
+    button.lang-btn {
+      background: #fff; color: var(--primary-dark); border: none; border-radius: 999px;
+      padding: 6px 14px; font-weight: 700; cursor: pointer; font-size: .82rem;
+    }
+    main { padding: 18px 0 48px; }
+    .toolbar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; margin-bottom: 14px;
+    }
+    .patient-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--ink);
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .85rem;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .consent-bar {
+      background: var(--mem-bg); border: 1px solid #c7d2fe; color: var(--mem-ink);
+      padding: 10px 14px; border-radius: var(--radius); margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      font-size: .88rem;
+    }
+    .consent-bar label { display: flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 600; }
+    nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    nav.tabs button {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: .9rem;
+    }
+    nav.tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.02rem; }
+    .card h3 { margin: 14px 0 8px; font-size: .92rem; color: var(--muted); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font: inherit; font-size: .9rem; background: #fff;
+    }
+    input[type="checkbox"] { width: auto; flex: 0 0 auto; margin: 0; }
+    textarea { min-height: 68px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 8px;
+      padding: 9px 14px; font-weight: 600; cursor: pointer; font-size: .88rem;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn.secondary { background: #e8eef6; color: var(--ink); }
+    .btn.secondary:hover { background: #d5e0ef; }
+    .btn.danger { background: #dc2626; color: #fff; }
+    .btn.danger:hover { background: #b91c1c; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .alert {
+      padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-size: .88rem;
+      border-left: 4px solid;
+    }
+    .alert.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: #16a34a; }
+    .alert.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #d97706; }
+    .alert.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: #dc2626; }
+    .alert.mem { background: var(--mem-bg); color: var(--mem-ink); border-color: #4f46e5; }
+    .tag {
+      display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; margin-right: 6px;
+    }
+    .tag.memory { background: var(--mem-bg); color: var(--mem-ink); }
+    .tag.database { background: #e2e8f0; color: #334155; }
+    .tag.request { background: #dcfce7; color: #166534; }
+    .tag.high { background: #fee2e2; color: #991b1b; }
+    .tag.medium { background: #fef3c7; color: #92400e; }
+    .tag.low { background: #e0f2fe; color: #075985; }
+    .list { list-style: none; padding: 0; margin: 8px 0 0; }
+    .list li {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 8px; background: #fbfdff; font-size: .88rem;
+    }
+    .med-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .med-actions button { padding: 4px 10px; font-size: .78rem; }
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .82rem; }
+    #toast {
+      position: fixed; right: 16px; bottom: 16px; max-width: 360px; z-index: 50;
+    }
+    .muted { color: var(--muted); font-size: .84rem; }
+    /* Login / Signup overlay (additive) */
+    #authOverlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(145deg, #0b2e5d, #1a66cc 60%, #eaf1fb 60%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .auth-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 420px; padding: 26px 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, .22);
+    }
+    .auth-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .auth-head h2 { margin: 0; font-size: 1.25rem; color: var(--primary-dark); }
+    .auth-head p { margin: 4px 0 0; font-size: .84rem; color: var(--muted); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+    .auth-tabs button {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--ink);
+      padding: 8px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: .88rem;
+    }
+    .auth-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .auth-divider { text-align: center; color: var(--muted); font-size: .78rem; margin: 14px 0 10px; }
+  </style>
+</head>
+<body>
+  <!-- Additive User Login / Signup Screen -->
+  <div id="authOverlay">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div>
+          <h2 id="authTitle">Sign in to Dawa Diary</h2>
+          <p id="authSubtitle">One private Geniffy memory space per patient (test data only)</p>
+        </div>
+        <button class="lang-btn" id="authLangBtn" onclick="toggleLang()" style="border:1px solid var(--border);">বাংলা</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="active" id="authTabLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button id="authTabSignup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+      <form onsubmit="submitAuth(event)">
+        <div class="field hidden" id="authNameField">
+          <label id="lAuthName">Full name</label>
+          <input id="authName" placeholder="e.g. Arijit Sen" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label id="lAuthEmail">Email</label>
+          <input id="authEmail" type="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label id="lAuthPass">Password</label>
+          <input id="authPass" type="password" placeholder="At least 6 characters" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn" style="width:100%;" id="authSubmitBtn">Sign In</button>
+      </form>
+      <div id="authError"></div>
+      <div class="auth-divider" id="authOr">— or for quick Buildathon demo —</div>
+      <button type="button" class="btn secondary" style="width:100%;" onclick="continueAsDemo()" id="authDemoBtn">Continue with Demo Family (Sharma Test Data)</button>
+    </div>
+  </div>
+  <header>
+    <div class="wrap head-row">
+      <div>
+        <h1 id="title">Dawa Diary · Continuity of Care Across Hospitals</h1>
+        <p id="subtitle">One private Geniffy memory space per patient · 30-second doctor briefing · Allergy & repeated-test alerts</p>
+      </div>
+      <div class="badges">
+        <span class="badge" id="testBadge">TEST DATA ONLY</span>
+        <span class="badge" id="healthBadge">Checking API…</span>
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">বাংলা</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="patient-pills" id="patientPills"></div>
+      <div class="btn-row">
+        <span class="muted" id="signedInUser"></span>
+        <span class="muted" id="spaceLabel">Space: <strong class="mono" id="spaceName">user_pat-papa</strong></span>
+        <select id="tokenMode" onchange="onTokenChange()" style="width:auto; font-size:.82rem;">
+          <option value="demo-patient-bearer-token-2026">Family Manager (demo)</option>
+          <option value="demo-patient-token-4242">Other User (test 403 isolation)</option>
+        </select>
+        <button class="btn secondary" id="btnSignOut" onclick="signOut()" style="padding:6px 10px; font-size:.8rem;">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="consent-bar">
+      <label>
+        <input type="checkbox" id="consentChk" checked />
+        <span id="consentText">Consent confirmed (test data only): store this patient's records in their isolated Geniffy space.</span>
+      </label>
+      <span class="muted" id="memStatusInfo">Geniffy key stays server-side only (never in browser).</span>
+    </div>
+
+    <nav class="tabs">
+      <button class="active" data-tab="save" onclick="switchTab('save')" id="tabSave">1. Save (Hospital A)</button>
+      <button data-tab="summary" onclick="switchTab('summary')" id="tabSummary">2. Doctor Briefing (Hospital B)</button>
+      <button data-tab="memory" onclick="switchTab('memory')" id="tabMemory">3. What Do You Remember?</button>
+      <button data-tab="forget" onclick="switchTab('forget')" id="tabForget">4. Forget Me</button>
+    </nav>
+
+    <!-- TAB 1: SAVE (Hospital A) -->
+    <section id="panel-save">
+      <div class="grid">
+        <div class="card">
+          <h2 id="hAllergy">Record Allergy</h2>
+          <div class="field">
+            <label id="lAllergyName">Allergy name</label>
+            <input id="allergyName" placeholder="e.g. Penicillin, Sulfa Drugs" value="Penicillin" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label id="lCategory">Category</label>
+              <select id="allergyCat">
+                <option value="Medicine">Medicine</option>
+                <option value="Food">Food</option>
+                <option value="Dust/Environment">Dust/Environment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="lSeverity">Severity</label>
+              <select id="allergySev">
+                <option value="Severe">Severe</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Mild">Mild</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn" onclick="saveAllergy()" id="btnSaveAllergy">Save Allergy</button>
+          <div id="allergyOut"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="hVisit">Record Visit (Text or Voice)</h2>
+          <div class="row">
+            <div class="field">
+              <label id="lVisitHospital">Hospital</label>
+              <input id="visitHospital" value="SSKM Hospital, Kolkata" />
+            </div>
+            <div class="field">
+              <label id="lVisitDoctor">Doctor</label>
+              <input id="visitDoctor" value="Dr. Anirban Sen" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label id="lVisitDate">Date</label>
+              <input id="visitDate" type="date" />
+            </div>
+            <div class="field">
+              <label id="lVisitReason">Diagnosis / Reason</label>
+              <input id="visitReason" placeholder="Fever, throat infection" value="High blood sugar & throat pain" />
+            </div>
+          </div>
+          <div class="field">
+            <label id="lVisitNotes">Notes (type or speak)</label>
+            <textarea id="visitNotes" placeholder="Symptoms, follow-up instructions..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="saveVisit()" id="btnSaveVisit">Save Visit</button>
+            <button class="btn secondary" onclick="startVoice()" id="btnVoice">🎤 Voice Input</button>
+          </div>
+          <div id="visitOut"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="hReport">Record Blood Test / Lab Report</h2>
+          <div class="field" style="margin-bottom:8px;">
+            <label id="lRepScan">Optional: extract from lab report photo (stretch goal)</label>
+            <input type="file" id="repFile" accept="image/jpeg,image/png" />
+            <div class="btn-row" style="margin-top:6px;">
+              <button type="button" class="btn secondary" onclick="scanReport(false)" id="btnScanRep" style="padding:6px 10px; font-size:.82rem;">Scan Lab Photo</button>
+              <button type="button" class="btn secondary" onclick="scanReport(true)" id="btnScanRepDemo" style="padding:6px 10px; font-size:.82rem;">Try Demo Lab Report</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label id="lRepTitle">Test title</label>
+              <input id="repTitle" value="CBC Blood Test" />
+            </div>
+            <div class="field">
+              <label id="lRepHospital">Hospital</label>
+              <input id="repHospital" value="NRS Medical College, Kolkata" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label id="lRepDate">Date</label>
+              <input id="repDate" type="date" />
+            </div>
+            <div class="field">
+              <label id="lRepType">Type</label>
+              <select id="repType">
+                <option value="Blood Test">Blood Test</option>
+                <option value="X-Ray">X-Ray</option>
+                <option value="Scan">Scan</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label id="lMarker">Key marker</label>
+              <input id="repMarker" value="Hemoglobin" />
+            </div>
+            <div class="field">
+              <label id="lVal">Value + unit</label>
+              <input id="repVal" value="11.2" placeholder="11.2" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label id="lUnit">Unit</label>
+              <input id="repUnit" value="g/dL" />
+            </div>
+            <div class="field">
+              <label id="lFlag">Status</label>
+              <select id="repFlag">
+                <option value="Low">Low</option>
+                <option value="High">High</option>
+                <option value="Normal">Normal</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn" onclick="saveReport()" id="btnSaveReport">Save Report & Check Repeat</button>
+          <div id="reportOut"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="hRx">Prescription Photo → Allergy Clash Check</h2>
+          <p class="muted" id="rxDesc">Upload a prescription photo (JPG/PNG) or run the demo prescription (Amoxicillin 250mg + Paracetamol 500mg) to test allergy clash detection.</p>
+          <div class="field">
+            <input type="file" id="rxFile" accept="image/jpeg,image/png" />
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="scanRx(false)" id="btnScanUpload">Scan Photo</button>
+            <button class="btn secondary" onclick="scanRx(true)" id="btnScanDemo">Try Demo Prescription</button>
+          </div>
+          <div id="rxOut"></div>
+        </div>
+
+        <!-- Additive: AI Medicine Photo Identifier -->
+        <div class="card" id="medPhotoCard">
+          <h2 id="hMedPhoto">Medicine Photo → What It Is &amp; How to Use</h2>
+          <p class="muted" id="medPhotoDesc">Upload a photo of a medicine strip, box, or bottle (JPG/PNG). AI identifies it, explains what it is generally used for and general usage guidance, and checks clashes against this patient's allergies.</p>
+          <div class="field">
+            <input type="file" id="medPhotoFile" accept="image/jpeg,image/png" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="identifyMedPhoto(false)" id="btnIdentifyMed">Identify Medicine Photo</button>
+            <button type="button" class="btn secondary" onclick="identifyMedPhoto(true)" id="btnIdentifyMedDemo">Try Demo Medicine Photo</button>
+          </div>
+          <div id="medPhotoOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DOCTOR BRIEFING (Hospital B) -->
+    <section id="panel-summary" class="hidden">
+      <div class="card" style="margin-bottom:14px;">
+        <h2 id="hDoc">30-Second Doctor Briefing (Hospital B)</h2>
+        <p class="muted" id="docDesc">Calls <code>POST /doctor/summary</code> which invokes Geniffy <code>briefing(cue=reason)</code> before displaying the summary, allergy clashes, and repeated-test warnings.</p>
+        <div class="row" style="grid-template-columns: 2fr 1fr;">
+          <input id="docReason" value="Fever and antibiotic prescription check" placeholder="Reason for visit" />
+          <button class="btn" onclick="loadSummary()" id="btnLoadSummary">Generate 30s Briefing</button>
+        </div>
+        <div id="summaryOut" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="hExplain">Ask AI (Safe Explain with &lt;memory&gt; Recall)</h2>
+        <div class="row" style="grid-template-columns: 1fr 2fr 1fr;">
+          <select id="expType">
+            <option value="medicine">Medicine</option>
+            <option value="report_value">Report Value</option>
+            <option value="general">General</option>
+          </select>
+          <input id="expName" value="Metformin" placeholder="e.g. Metformin or HbA1c" />
+          <button class="btn secondary" onclick="askExplain()" id="btnExplain">Explain</button>
+        </div>
+        <div id="explainOut" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHAT DO YOU REMEMBER? -->
+    <section id="panel-memory" class="hidden">
+      <div class="card">
+        <div class="head-row">
+          <h2 id="hMem">What do you remember?</h2>
+          <button class="btn secondary" onclick="loadMemoryContext()" id="btnRefreshMem">Refresh from Geniffy</button>
+        </div>
+        <p class="muted" id="memDesc">Calls <code>GET /memory/{patient}/context</code> which runs Geniffy <code>context()</code> on this patient's isolated space.</p>
+        <div id="memOut"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FORGET ME -->
+    <section id="panel-forget" class="hidden">
+      <div class="card">
+        <h2 id="hForget">Delete My Memory ("Forget Me")</h2>
+        <p class="muted" id="forgetDesc">Calls <code>DELETE /memory/{patient}</code> → Geniffy <code>client.forget_space("user_&lt;id&gt;")</code>. Visits/allergies in SQLite are kept unless you also check the box below.</p>
+        <label style="display:flex; gap:8px; align-items:center; margin:12px 0; font-weight:600;">
+          <input type="checkbox" id="eraseRecordsChk" style="width:auto;" />
+          <span id="eraseRecordsLabel">Also delete local visits, medicines, allergies, and reports (full wipe)</span>
+        </label>
+        <button class="btn danger" onclick="forgetMe()" id="btnForget">Forget This Patient's History</button>
+        <div id="forgetOut" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    const I18N = {
+      en: {
+        langBtn: "বাংলা",
+        title: "Dawa Diary · Continuity of Care Across Hospitals",
+        subtitle: "One private Geniffy memory space per patient · 30-second doctor briefing · Allergy & repeated-test alerts",
+        consent: "Consent confirmed (test data only): store this patient's records in their isolated Geniffy space.",
+        memStatusInfo: "Geniffy key stays server-side only (never in browser).",
+        tabSave: "1. Save (Hospital A)",
+        tabSummary: "2. Doctor Briefing (Hospital B)",
+        tabMemory: "3. What Do You Remember?",
+        tabForget: "4. Forget Me",
+        hAllergy: "Record Allergy",
+        lAllergyName: "Allergy name",
+        lCategory: "Category",
+        lSeverity: "Severity",
+        btnSaveAllergy: "Save Allergy",
+        hVisit: "Record Visit (Text or Voice)",
+        lVisitHospital: "Hospital",
+        lVisitDoctor: "Doctor",
+        lVisitDate: "Date",
+        lVisitReason: "Diagnosis / Reason",
+        lVisitNotes: "Notes (type or speak)",
+        btnSaveVisit: "Save Visit",
+        btnVoice: "🎤 Voice Input",
+        hReport: "Record Blood Test / Lab Report",
+        lRepScan: "Optional: extract from lab report photo (stretch goal)",
+        btnScanRep: "Scan Lab Photo",
+        btnScanRepDemo: "Try Demo Lab Report",
+        lRepTitle: "Test title",
+        lRepHospital: "Hospital",
+        lRepDate: "Date",
+        lRepType: "Type",
+        lMarker: "Key marker",
+        lVal: "Value",
+        lUnit: "Unit",
+        lFlag: "Status",
+        btnSaveReport: "Save Report & Check Repeat",
+        hRx: "Prescription Photo → Allergy Clash Check",
+        rxDesc: "Upload a prescription photo (JPG/PNG) or run the demo prescription (Amoxicillin 250mg + Paracetamol 500mg) to test allergy clash detection.",
+        btnScanUpload: "Scan Photo",
+        btnScanDemo: "Try Demo Prescription",
+        hDoc: "30-Second Doctor Briefing (Hospital B)",
+        docDesc: "Calls POST /doctor/summary which invokes Geniffy briefing(cue=reason) before displaying the summary, allergy clashes, and repeated-test warnings.",
+        btnLoadSummary: "Generate 30s Briefing",
+        hExplain: "Ask AI (Safe Explain with <memory> Recall)",
+        btnExplain: "Explain",
+        hMem: "What do you remember?",
+        memDesc: "Calls GET /memory/{patient}/context which runs Geniffy context() on this patient's isolated space.",
+        btnRefreshMem: "Refresh from Geniffy",
+        hForget: "Delete My Memory (\"Forget Me\")",
+        forgetDesc: "Calls DELETE /memory/{patient} → Geniffy client.forget_space(\"user_<id>\"). Visits/allergies in SQLite are kept unless you also check the box below.",
+        btnForget: "Forget This Patient's History",
+        eraseRecordsLabel: "Also delete local visits, medicines, allergies, and reports (full wipe)",
+        needConsent: "Please check the consent box before saving data.",
+        repeatedTag: "REPEATED TEST",
+        briefingLinesH: "30-Second Briefing Lines",
+        activeMedsH: "Active Medicines (click to test Geniffy correct())",
+        noActiveMeds: "No active medicines.",
+        abnormalH: "Abnormal Lab Highlights",
+        btnChangeDose: "Change Dose",
+        btnStopMed: "Stop Medicine",
+        promptDose: "Enter new dose (triggers Geniffy correct()):",
+        promptStop: "Reason for stopping (triggers Geniffy correct()):",
+        confirmForget: "Permanently erase Geniffy memory space",
+        emptyMem: "Nothing remembered in this patient's space yet. Save a visit, allergy, or blood test in Tab 1.",
+        noClash: "No known clashes found for recorded allergies/medicines.",
+        confirmSaveRxBtn: "Confirm & Save Prescription",
+        msgKey: "message_en",
+        sumKey: "summary_en",
+        ansKey: "answer_en",
+      },
+      bn: {
+        langBtn: "English",
+        title: "দাওয়া ডায়েরি · হাসপাতাল জুড়ে ধারাবাহিক চিকিৎসা",
+        subtitle: "প্রতিটি রোগীর জন্য আলাদা Geniffy মেমোরি স্পেস · ৩০ সেকেন্ডের ডাক্তার ব্রিফিং · অ্যালার্জি ও ডুপ্লিকেট টেস্ট সতর্কতা",
+        consent: "সম্মতি নিশ্চিত (শুধু টেস্ট ডেটা): এই রোগীর তথ্য তার নিজস্ব Geniffy স্পেসে সংরক্ষণ করা হবে।",
+        memStatusInfo: "Geniffy কী শুধু সার্ভারেই থাকে (ব্রাউজারে কখনো পাঠানো হয় না)।",
+        tabSave: "১. সেভ করুন (হাসপাতাল A)",
+        tabSummary: "২. ডাক্তার ব্রিফিং (হাসপাতাল B)",
+        tabMemory: "৩. কী মনে আছে?",
+        tabForget: "৪. মুছে ফেলুন",
+        hAllergy: "অ্যালার্জি নথিভুক্ত করুন",
+        lAllergyName: "অ্যালার্জির নাম",
+        lCategory: "ধরন",
+        lSeverity: "তীব্রতা",
+        btnSaveAllergy: "অ্যালার্জি সেভ করুন",
+        hVisit: "ভিজিট লিখুন (টেক্সট বা ভয়েস)",
+        lVisitHospital: "হাসপাতাল",
+        lVisitDoctor: "ডাক্তার",
+        lVisitDate: "তারিখ",
+        lVisitReason: "রোগ নির্ণয় / কারণ",
+        lVisitNotes: "নোট (লিখুন বা বলুন)",
+        btnSaveVisit: "ভিজিট সেভ করুন",
+        btnVoice: "🎤 ভয়েস ইনপুট",
+        hReport: "রক্ত পরীক্ষা / ল্যাব রিপোর্ট সেভ করুন",
+        lRepScan: "ঐচ্ছিক: ল্যাব রিপোর্টের ছবি থেকে তথ্য তুলুন (স্ট্রেচ গোল)",
+        btnScanRep: "ল্যাব ছবি স্ক্যান করুন",
+        btnScanRepDemo: "ডেমো ল্যাব রিপোর্ট দেখুন",
+        lRepTitle: "পরীক্ষার নাম",
+        lRepHospital: "হাসপাতাল",
+        lRepDate: "তারিখ",
+        lRepType: "ধরন",
+        lMarker: "মূল সূচক",
+        lVal: "মান",
+        lUnit: "একক",
+        lFlag: "অবস্থা",
+        btnSaveReport: "রিপোর্ট সেভ ও রিপিট চেক",
+        hRx: "প্রেসক্রিপশন ছবি → অ্যালার্জি ক্ল্যাশ চেক",
+        rxDesc: "প্রেসক্রিপশনের ছবি (JPG/PNG) আপলোড করুন অথবা অ্যালার্জি ক্ল্যাশ দেখতে ডেমো প্রেসক্রিপশন (Amoxicillin 250mg + Paracetamol 500mg) চালান।",
+        btnScanUpload: "ছবি স্ক্যান করুন",
+        btnScanDemo: "ডেমো প্রেসক্রিপশন দেখুন",
+        hDoc: "৩০ সেকেন্ডের ডাক্তার ব্রিফিং (হাসপাতাল B)",
+        docDesc: "POST /doctor/summary কল করে Geniffy briefing(cue=reason) থেকে সারাংশ, অ্যালার্জি ক্ল্যাশ ও ডুপ্লিকেট টেস্ট সতর্কতা দেখায়।",
+        btnLoadSummary: "৩০ সেকেন্ডের ব্রিফিং তৈরি করুন",
+        hExplain: "AI ব্যাখ্যা (<memory> রিকল সহ)",
+        btnExplain: "ব্যাখ্যা দেখুন",
+        hMem: "আপনি কী মনে রেখেছেন?",
+        memDesc: "GET /memory/{patient}/context কল করে এই রোগীর আলাদা স্পেসে Geniffy context() চালায়।",
+        btnRefreshMem: "Geniffy থেকে রিফ্রেশ করুন",
+        hForget: "আমার তথ্য মুছে ফেলুন (Forget Me)",
+        forgetDesc: "DELETE /memory/{patient} → Geniffy client.forget_space(\"user_<id>\") চালায়। নিচের বক্সে টিক না দিলে লোকাল রেকর্ডগুলো থেকে যাবে।",
+        btnForget: "এই রোগীর ইতিহাস মুছে ফেলুন",
+        eraseRecordsLabel: "লোকাল ভিজিট, ওষুধ, অ্যালার্জি ও রিপোর্টও মুছে ফেলুন (সম্পূর্ণ মুছা)",
+        needConsent: "তথ্য সেভ করার আগে অনুগ্রহ করে সম্মতি বক্সে টিক দিন।",
+        repeatedTag: "ডুপ্লিকেট টেস্ট",
+        briefingLinesH: "৩০ সেকেন্ডের ব্রিফিং লাইন",
+        activeMedsH: "চলমান ওষুধ (Geniffy correct() পরীক্ষার জন্য ক্লিক করুন)",
+        noActiveMeds: "কোনো চলমান ওষুধ নেই।",
+        abnormalH: "অস্বাভাবিক ল্যাব ফলাফল",
+        btnChangeDose: "ডোজ পরিবর্তন",
+        btnStopMed: "ওষুধ বন্ধ করুন",
+        promptDose: "নতুন ডোজ লিখুন (Geniffy correct() চলবে):",
+        promptStop: "বন্ধ করার কারণ লিখুন (Geniffy correct() চলবে):",
+        confirmForget: "স্থায়ীভাবে মুছে ফেলতে চান এই Geniffy মেমোরি স্পেস:",
+        emptyMem: "এই রোগীর স্পেসে এখনো কিছু মনে রাখা হয়নি। ট্যাব ১ থেকে একটি ভিজিট, অ্যালার্জি বা রক্ত পরীক্ষা সেভ করুন।",
+        noClash: "নথিভুক্ত অ্যালার্জি/ওষুধের সাথে কোনো ক্ল্যাশ পাওয়া যায়নি।",
+        confirmSaveRxBtn: "নিশ্চিত করে প্রেসক্রিপশন সেভ করুন",
+        msgKey: "message_bn",
+        sumKey: "summary_bn",
+        ansKey: "answer_bn",
+      }
+    };
+
+    let lang = "en";
+    let token = "demo-patient-bearer-token-2026";
+    let patients = [];
+    let currentPid = "pat-papa";
+    let lastDraft = null;
+
+    function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+    function applyLang() {
+      for (const id of [
+        "langBtn","title","subtitle","memStatusInfo","tabSave","tabSummary","tabMemory","tabForget",
+        "hAllergy","lAllergyName","lCategory","lSeverity","btnSaveAllergy",
+        "hVisit","lVisitHospital","lVisitDoctor","lVisitDate","lVisitReason","lVisitNotes","btnSaveVisit","btnVoice",
+        "hReport","lRepScan","btnScanRep","btnScanRepDemo","lRepTitle","lRepHospital","lRepDate","lRepType",
+        "lMarker","lVal","lUnit","lFlag","btnSaveReport",
+        "hRx","rxDesc","btnScanUpload","btnScanDemo",
+        "hDoc","docDesc","btnLoadSummary","hExplain","btnExplain",
+        "hMem","memDesc","btnRefreshMem","hForget","forgetDesc","btnForget","eraseRecordsLabel"
+      ]) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(id);
+      }
+      document.getElementById("consentText").textContent = t("consent");
+    }
+    function toggleLang() {
+      lang = lang === "en" ? "bn" : "en";
+      applyLang();
+      if (!document.getElementById("authOverlay").classList.contains("hidden")) return;
+      if (!document.getElementById("panel-summary").classList.contains("hidden")) loadSummary();
+      if (!document.getElementById("panel-memory").classList.contains("hidden")) loadMemoryContext();
+    }
+
+    function toast(msg, kind = "ok") {
+      const box = document.getElementById("toast");
+      box.innerHTML = `<div class="alert ${kind}">${esc(msg)}</div>`;
+      setTimeout(() => { if (box.textContent === msg) box.innerHTML = ""; }, 4500);
+    }
+
+    function requireConsent() {
+      if (!document.getElementById("consentChk").checked) {
+        toast(t("needConsent"), "warn");
+        return false;
+      }
+      return true;
+    }
+
+    async function api(path, opts = {}) {
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        "X-Patient-Id": currentPid,
+        ...(opts.headers || {}),
+      };
+      if (opts.json !== undefined) {
+        headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(opts.json);
+        delete opts.json;
+      }
+      const res = await fetch(path, { ...opts, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(`${res.status}: ${data.detail || res.statusText}`);
+      return data;
+    }
+
+    async function checkHealth() {
+      const b = document.getElementById("healthBadge");
+      try {
+        const res = await fetch("/health");
+        const real = res.headers.get("X-Dawa-Backend") === "real";
+        const d = await res.json();
+        b.textContent = real ? "API: REAL (Geniffy Ready)" : "API: OK";
+        b.className = "badge ok";
+      } catch {
+        b.textContent = "API: Offline";
+        b.className = "badge bad";
+      }
+    }
+
+    async function loadPatients() {
+      const pills = document.getElementById("patientPills");
+      try {
+        patients = await api("/family/profiles");
+        if (!patients.length) {
+          pills.innerHTML = `<span class="alert danger" style="margin:0;padding:4px 10px;">No profiles for this token (isolation active — calls to seeded patients return 403).</span>`;
+          return;
+        }
+        if (!patients.some(p => p.id === currentPid)) currentPid = patients[0].id;
+        renderPills();
+      } catch (e) {
+        pills.innerHTML = `<span class="alert danger" style="margin:0;padding:4px 10px;">${esc(e.message)}</span>`;
+      }
+    }
+
+    function renderPills() {
+      document.getElementById("spaceName").textContent = `user_${currentPid}`;
+      document.getElementById("patientPills").innerHTML = patients.map(p =>
+        `<button class="pill ${p.id === currentPid ? 'active' : ''}" onclick="selectPatient('${esc(p.id)}')">${esc(p.avatarEmoji)} ${esc(p.nickname)} (${esc(p.age)})</button>`
+      ).join("");
+    }
+
+    function selectPatient(pid) {
+      currentPid = pid;
+      renderPills();
+      if (!document.getElementById("panel-summary").classList.contains("hidden")) loadSummary();
+      if (!document.getElementById("panel-memory").classList.contains("hidden")) loadMemoryContext();
+    }
+
+    function onTokenChange() {
+      token = document.getElementById("tokenMode").value;
+      loadPatients();
+      toast(token.includes("4242") ? "Switched to isolated other user — seeded data should return 403." : "Switched to Family Manager.");
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      for (const p of ["save", "summary", "memory", "forget"]) {
+        document.getElementById(`panel-${p}`).classList.toggle("hidden", p !== name);
+      }
+      if (name === "summary") loadSummary();
+      if (name === "memory") loadMemoryContext();
+    }
+
+    function memTag(status) {
+      if (!status) return "";
+      return status === "ok"
+        ? `<span class="tag memory">Geniffy: OK</span>`
+        : `<span class="tag medium">Geniffy: ${esc(status)} (local fallback)</span>`;
+    }
+
+    async function saveAllergy() {
+      if (!requireConsent()) return;
+      const out = document.getElementById("allergyOut");
+      try {
+        const d = await api(`/patients/${currentPid}/allergies`, {
+          method: "POST",
+          json: {
+            name: document.getElementById("allergyName").value,
+            category: document.getElementById("allergyCat").value,
+            severity: document.getElementById("allergySev").value,
+          },
+        });
+        out.innerHTML = `<div class="alert ok">Saved allergy: <strong>${esc(d.name)}</strong> (${esc(d.severity)}) → space <span class="mono">user_${esc(currentPid)}</span></div>`;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function saveVisit() {
+      if (!requireConsent()) return;
+      const out = document.getElementById("visitOut");
+      try {
+        const d = await api(`/patients/${currentPid}/visits`, {
+          method: "POST",
+          json: {
+            date: document.getElementById("visitDate").value,
+            hospitalName: document.getElementById("visitHospital").value,
+            doctorName: document.getElementById("visitDoctor").value,
+            reason: document.getElementById("visitReason").value,
+            notes: document.getElementById("visitNotes").value || null,
+          },
+        });
+        out.innerHTML = `<div class="alert ok">${memTag(d.memory_status)} Saved visit at <strong>${esc(d.hospitalName)}</strong>: ${esc(d.reason)}</div>`;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    function startVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { toast("Voice recognition is not supported in this browser; please type instead.", "warn"); return; }
+      const rec = new SR();
+      rec.lang = lang === "bn" ? "bn-IN" : "en-IN";
+      rec.interimResults = false;
+      rec.onresult = e => {
+        const text = e.results[0][0].transcript;
+        const ta = document.getElementById("visitNotes");
+        ta.value = (ta.value ? ta.value + " " : "") + text;
+        toast("Captured voice note.");
+      };
+      rec.onerror = () => toast("Voice input stopped.", "warn");
+      rec.start();
+      toast(lang === "bn" ? "শুনছি…" : "Listening…");
+    }
+
+    async function saveReport() {
+      if (!requireConsent()) return;
+      const out = document.getElementById("reportOut");
+      try {
+        const d = await api(`/patients/${currentPid}/reports`, {
+          method: "POST",
+          json: {
+            type: document.getElementById("repType").value,
+            title: document.getElementById("repTitle").value,
+            hospital: document.getElementById("repHospital").value,
+            date: document.getElementById("repDate").value,
+            values: [{
+              name: document.getElementById("repMarker").value,
+              value: document.getElementById("repVal").value,
+              unit: document.getElementById("repUnit").value,
+              normalRange: "",
+              status: document.getElementById("repFlag").value,
+            }],
+          },
+        });
+        let html = `<div class="alert ok">${memTag(d.memory_status)} Saved <strong>${esc(d.title)}</strong> (${esc(d.hospital)})</div>`;
+        for (const w of (d.repeatedTestWarnings || [])) {
+          html += `<div class="alert warn"><span class="tag medium">${esc(t("repeatedTag"))}</span>${esc(w[t("msgKey")] || w.message_en)}</div>`;
+        }
+        out.innerHTML = html;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function scanReport(useDemo) {
+      if (!requireConsent()) return;
+      const out = document.getElementById("reportOut");
+      out.innerHTML = `<div class="muted">${lang === "bn" ? "ল্যাব রিপোর্ট পড়া হচ্ছে…" : "Extracting lab report…"}</div>`;
+      try {
+        const fd = new FormData();
+        if (!useDemo) {
+          const f = document.getElementById("repFile").files[0];
+          if (!f) { toast(lang === "bn" ? "একটি JPG/PNG ছবি নির্বাচন করুন বা ডেমো বাটনে ক্লিক করুন।" : "Select a JPG/PNG image or click Try Demo Lab Report.", "warn"); out.innerHTML = ""; return; }
+          fd.append("image", f);
+        } else {
+          fd.append("x", "demo");
+        }
+        const d = await api("/reports/scan", { method: "POST", body: fd });
+        if (d.title) document.getElementById("repTitle").value = d.title;
+        if (d.hospital) document.getElementById("repHospital").value = d.hospital;
+        if (d.date) document.getElementById("repDate").value = d.date;
+        if (d.type) document.getElementById("repType").value = d.type;
+        if (d.values && d.values.length) {
+          const v = d.values[0];
+          document.getElementById("repMarker").value = v.name || "";
+          document.getElementById("repVal").value = v.value || "";
+          document.getElementById("repUnit").value = v.unit || "";
+          if (["Low", "High", "Normal"].includes(v.status)) document.getElementById("repFlag").value = v.status;
+        }
+        out.innerHTML = `<div class="alert mem">${lang === "bn" ? "রিপোর্ট থেকে তথ্য পূরণ করা হয়েছে" : "Extracted report fields"} (${esc(d.source)}) — ${lang === "bn" ? "যাচাই করে সেভ করুন।" : "review and click Save Report."}</div>`;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function scanRx(useDemo) {
+      if (!requireConsent()) return;
+      const out = document.getElementById("rxOut");
+      out.innerHTML = `<div class="muted">Checking prescription…</div>`;
+      try {
+        const fd = new FormData();
+        if (!useDemo) {
+          const f = document.getElementById("rxFile").files[0];
+          if (!f) { toast("Select a JPG/PNG image or click Try Demo Prescription.", "warn"); return; }
+          fd.append("image", f);
+        } else {
+          fd.append("x", "demo");
+        }
+        const draft = await api("/prescriptions/scan", { method: "POST", body: fd });
+        lastDraft = draft;
+        const chk = await api("/prescriptions/check", {
+          method: "POST",
+          json: { patient_id: currentPid, medicines: draft.medicines },
+        });
+        let html = `<div class="alert mem"><strong>${esc(draft.hospitalName)}</strong> · ${esc(draft.doctorName)}<br/>Medicines: ${draft.medicines.map(m => esc(m.name)).join(", ")}</div>`;
+        if ((chk.warnings || []).length) {
+          for (const w of chk.warnings) {
+            const cls = w.severity === "high" ? "danger" : "warn";
+            html += `<div class="alert ${cls}"><span class="tag ${esc(w.severity)}">${esc(w.type)}</span>${esc(w[t("msgKey")] || w.message_en)}</div>`;
+          }
+        } else {
+          html += `<div class="alert ok">${esc(t("noClash"))}</div>`;
+        }
+        html += `<button class="btn" onclick="confirmSaveRx()">${esc(t("confirmSaveRxBtn"))}</button>`;
+        out.innerHTML = html;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function confirmSaveRx() {
+      if (!lastDraft) return;
+      const out = document.getElementById("rxOut");
+      try {
+        const res = await api("/prescriptions/save", {
+          method: "POST",
+          json: { patient_id: currentPid, prescription: lastDraft, warnings: [] },
+        });
+        out.innerHTML += `<div class="alert ok">${memTag(res.memory_status)} Saved ${res.medicinesAdded} medicine(s) and ${res.warningsSaved} server-verified warning(s).</div>`;
+      } catch (e) { out.innerHTML += `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function loadSummary() {
+      const out = document.getElementById("summaryOut");
+      out.innerHTML = `<div class="muted">Calling Geniffy briefing()…</div>`;
+      try {
+        const s = await api("/doctor/summary", {
+          method: "POST",
+          json: { patient_id: currentPid, reason: document.getElementById("docReason").value },
+        });
+        let html = `<div style="margin-bottom:8px;">
+          <strong>${esc(s.patientName)}</strong> (${esc(s.age)}y, ${esc(s.bloodGroup)}) · Space <span class="mono">${esc(s.memorySpace)}</span> ${memTag(s.memory_status)}
+        </div>`;
+
+        for (const w of (s.activeWarnings || [])) {
+          html += `<div class="alert danger"><span class="tag high">${esc(w.type)}</span>${esc(w[t("msgKey")] || w.message_en)}</div>`;
+        }
+        for (const r of (s.repeatedTestAlerts || [])) {
+          html += `<div class="alert warn"><span class="tag medium">${esc(t("repeatedTag"))}</span>${esc(r[t("msgKey")] || r.message_en)}</div>`;
+        }
+
+        html += `<h3>${esc(t("briefingLinesH"))}</h3><ul class="list">` +
+          (s.memoryBriefing || []).map((line, i) => {
+            const src = (s.memoryBriefingSources || [])[i] || "database";
+            return `<li><span class="tag ${esc(src)}">${esc(src)}</span>${esc(line)}</li>`;
+          }).join("") + `</ul>`;
+
+        html += `<h3>${esc(t("activeMedsH"))}</h3><ul class="list">` +
+          ((s.currentMedicines || []).length
+            ? s.currentMedicines.map(m => `<li>
+                <strong>${esc(m.name)}</strong> — ${esc(m.dose)}
+                <div class="med-actions">
+                  <button class="btn secondary" onclick="changeDose('${esc(m.id)}','${esc(m.dose)}')">${esc(t("btnChangeDose"))}</button>
+                  <button class="btn danger" onclick="stopMed('${esc(m.id)}')">${esc(t("btnStopMed"))}</button>
+                </div>
+              </li>`).join("")
+            : `<li class="muted">${esc(t("noActiveMeds"))}</li>`) + `</ul>`;
+
+        if ((s.abnormalHighlights || []).length) {
+          html += `<h3>${esc(t("abnormalH"))}</h3><ul class="list">` +
+            s.abnormalHighlights.map(a => `<li><strong>${esc(a.name)}:</strong> ${esc(a.value)} ${esc(a.unit)} <span class="tag high">${esc(a.status)}</span> (${esc(a.reportDate)}${a.hospital ? ', ' + esc(a.hospital) : ''})</li>`).join("") + `</ul>`;
+        }
+        out.innerHTML = html;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function changeDose(mid, oldDose) {
+      const next = prompt(t("promptDose"), oldDose ? oldDose + " (adjusted)" : "1 tablet twice daily");
+      if (!next) return;
+      try {
+        const d = await api(`/medicines/${mid}/dose-change`, {
+          method: "POST",
+          json: { newDose: next, doctorName: "Dr. Priya Chatterjee", reason: "Updated at Hospital B review" },
+        });
+        toast(`Dose updated (${d.memory_status}): ${next}`);
+        loadSummary();
+      } catch (e) { toast(e.message, "danger"); }
+    }
+
+    async function stopMed(mid) {
+      const reason = prompt(t("promptStop"), "Stopped after Hospital B review");
+      if (!reason) return;
+      try {
+        await api(`/medicines/${mid}/stop`, { method: "POST", json: { reason } });
+        toast("Medicine stopped and memory corrected.");
+        loadSummary();
+      } catch (e) { toast(e.message, "danger"); }
+    }
+
+    async function askExplain() {
+      const out = document.getElementById("explainOut");
+      out.innerHTML = `<div class="muted">Recalling &lt;memory&gt; and explaining…</div>`;
+      try {
+        const d = await api("/ai/explain", {
+          method: "POST",
+          json: {
+            type: document.getElementById("expType").value,
+            name: document.getElementById("expName").value,
+            language: lang,
+            patient_id: currentPid,
+          },
+        });
+        const badge = d.memory_used ? `<span class="tag memory">&lt;memory&gt; recalled</span>` : `<span class="tag database">general</span>`;
+        out.innerHTML = `<div class="alert ${d.emergency ? 'danger' : d.refused ? 'warn' : 'ok'}">
+          ${badge} ${memTag(d.memory_status)} <span class="tag low">${esc(d.source)}</span><br/>
+          ${esc(d[t("ansKey")] || d.answer_en)}
+        </div>`;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function loadMemoryContext() {
+      const out = document.getElementById("memOut");
+      out.innerHTML = `<div class="muted">Calling Geniffy context()…</div>`;
+      try {
+        const d = await api(`/memory/${currentPid}/context`);
+        let html = `<div style="margin:8px 0;">Space: <strong class="mono">${esc(d.space)}</strong> ${memTag(d.memory_status)}</div>`;
+        if (d.context) {
+          html += `<div class="alert mem"><strong>Geniffy context()</strong><br/>${esc(d.context)}</div>`;
+        }
+        const items = d.items || [];
+        html += items.length
+          ? `<ul class="list">` + items.map(it =>
+              `<li><span class="tag memory">${esc(it.category)}</span> <strong>${esc(it.updatedAt)}</strong><br/>${esc(it[t("sumKey")] || it.summary_en)}</li>`
+            ).join("") + `</ul>`
+          : `<div class="alert warn">${esc(t("emptyMem"))}</div>`;
+        out.innerHTML = html;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    async function forgetMe() {
+      if (!confirm(`${t("confirmForget")} user_${currentPid}?`)) return;
+      const wipe = document.getElementById("eraseRecordsChk").checked;
+      const out = document.getElementById("forgetOut");
+      try {
+        const d = await api(`/memory/${currentPid}?erase_records=${wipe}`, { method: "DELETE" });
+        out.innerHTML = `<div class="alert ok">${memTag(d.memory_status)} Memory cleared for <strong class="mono">user_${esc(currentPid)}</strong>. Deleted: ${d.remote_deleted}, Pending: ${d.remote_pending}, Local-only: ${d.remote_unlinked}.</div>`;
+      } catch (e) { out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`; }
+    }
+
+    // Init
+    const AUTH_STORE = "dawa_session_token";
+    let authMode = "login";
+    let currentUser = null;
+
+    function updateAuthLang() {
+      const bn = lang === "bn";
+      document.getElementById("authLangBtn").textContent = bn ? "English" : "বাংলা";
+      document.getElementById("authTitle").textContent = bn ? "দাওয়া ডায়েরিতে লগ ইন করুন" : "Sign in to Dawa Diary";
+      document.getElementById("authSubtitle").textContent = bn
+        ? "প্রতিটি রোগীর জন্য আলাদা Geniffy মেমোরি স্পেস (শুধু টেস্ট ডেটা)"
+        : "One private Geniffy memory space per patient (test data only)";
+      document.getElementById("authTabLogin").textContent = bn ? "লগ ইন" : "Sign In";
+      document.getElementById("authTabSignup").textContent = bn ? "নতুন অ্যাকাউন্ট" : "Create Account";
+      document.getElementById("lAuthName").textContent = bn ? "পুরো নাম" : "Full name";
+      document.getElementById("lAuthEmail").textContent = bn ? "ইমেইল" : "Email";
+      document.getElementById("lAuthPass").textContent = bn ? "পাসওয়ার্ড" : "Password";
+      document.getElementById("authSubmitBtn").textContent =
+        authMode === "signup" ? (bn ? "অ্যাকাউন্ট তৈরি করুন" : "Create Account") : (bn ? "লগ ইন করুন" : "Sign In");
+      document.getElementById("authOr").textContent = bn ? "— অথবা দ্রুত ডেমোর জন্য —" : "— or for quick Buildathon demo —";
+      document.getElementById("authDemoBtn").textContent = bn
+        ? "ডেমো পরিবার নিয়ে এগিয়ে যান (টেস্ট ডেটা)"
+        : "Continue with Demo Family (Sharma Test Data)";
+      document.getElementById("btnSignOut").textContent = bn ? "লগ আউট" : "Sign Out";
+    }
+
+    const _origApplyLang = applyLang;
+    applyLang = function () { _origApplyLang(); updateAuthLang(); };
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("authNameField").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("authName").required = mode === "signup";
+      document.getElementById("authPass").autocomplete = mode === "signup" ? "new-password" : "current-password";
+      document.getElementById("authError").innerHTML = "";
+      updateAuthLang();
+    }
+
+    function showUserLabel(user) {
+      currentUser = user;
+      const el = document.getElementById("signedInUser");
+      el.textContent = user ? `${user.name}` : "";
+    }
+
+    function enterApp(tok, user, defaultPid) {
+      token = tok;
+      if (defaultPid) currentPid = defaultPid;
+      try { sessionStorage.setItem(AUTH_STORE, tok); } catch {}
+      const sel = document.getElementById("tokenMode");
+      const isDemo = tok === "demo-patient-bearer-token-2026" || tok === "demo-patient-token-4242";
+      sel.classList.toggle("hidden", !isDemo);
+      if (isDemo) sel.value = tok;
+      showUserLabel(user);
+      document.getElementById("authOverlay").classList.add("hidden");
+      loadPatients();
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const err = document.getElementById("authError");
+      err.innerHTML = "";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPass").value;
+      const name = document.getElementById("authName").value.trim();
+      const path = authMode === "signup" ? "/auth/signup" : "/auth/login";
+      const payload = authMode === "signup" ? { name, email, password, language: lang } : { email, password };
+      try {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+        enterApp(data.token, data.user, data.defaultPatientId);
+        toast(authMode === "signup" ? `Welcome, ${data.user.name}!` : `Signed in as ${data.user.name}.`);
+      } catch (ex) {
+        err.innerHTML = `<div class="alert danger">${esc(ex.message)}</div>`;
+      }
+    }
+
+    async function continueAsDemo() {
+      try {
+        const res = await fetch("/auth/me", {
+          headers: { Authorization: "Bearer demo-patient-bearer-token-2026" },
+        });
+        const user = res.ok ? await res.json() : { name: "Sharma family (test)" };
+        enterApp("demo-patient-bearer-token-2026", user, "pat-papa");
+      } catch {
+        enterApp("demo-patient-bearer-token-2026", { name: "Sharma family (test)" }, "pat-papa");
+      }
+    }
+
+    async function signOut() {
+      try {
+        await fetch("/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
+      } catch {}
+      try { sessionStorage.removeItem(AUTH_STORE); } catch {}
+      currentUser = null;
+      document.getElementById("authPass").value = "";
+      document.getElementById("authError").innerHTML = "";
+      document.getElementById("authOverlay").classList.remove("hidden");
+    }
+
+    async function restoreSession() {
+      let saved = null;
+      try { saved = sessionStorage.getItem(AUTH_STORE); } catch {}
+      if (!saved) return;
+      try {
+        const res = await fetch("/auth/me", { headers: { Authorization: `Bearer ${saved}` } });
+        if (res.ok) {
+          const user = await res.json();
+          enterApp(saved, user, null);
+        } else {
+          try { sessionStorage.removeItem(AUTH_STORE); } catch {}
+        }
+      } catch {}
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("visitDate").value = today;
+    document.getElementById("repDate").value = today;
+    applyLang();
+    checkHealth();
+    restoreSession();
+  </script>
+  <!-- Additive script for AI Medicine Photo Identifier (leaves all prior code untouched) -->
+  <script>
+    (function () {
+      const COPY = {
+        en: {
+          hMedPhoto: "Medicine Photo → What It Is & How to Use",
+          medPhotoDesc: "Upload a photo of a medicine strip, box, or bottle (JPG/PNG). AI identifies it, explains what it is generally used for and general usage guidance, and checks clashes against this patient's allergies.",
+          btnIdentifyMed: "Identify Medicine Photo",
+          btnIdentifyMedDemo: "Try Demo Medicine Photo",
+          loading: "Identifying medicine and checking allergies…",
+          pickFile: "Select a JPG/PNG photo of a medicine strip/box or click Try Demo Medicine Photo.",
+          what: "What it is",
+          how: "General usage",
+          caution: "Safety note",
+          generic: "Generic",
+          form: "Form",
+          noClash: "No known clashes found against this patient's recorded allergies or active medicines.",
+        },
+        bn: {
+          hMedPhoto: "ওষুধের ছবি → কী ওষুধ ও কীভাবে ব্যবহার করবেন",
+          medPhotoDesc: "ওষুধের স্ট্রিপ, বাক্স বা বোতলের ছবি (JPG/PNG) আপলোড করুন। AI ওষুধটি শনাক্ত করবে, এটি কী কাজে ব্যবহৃত হয় ও সাধারণ ব্যবহারের নিয়ম বলবে এবং এই রোগীর অ্যালার্জির সাথে ক্ল্যাশ চেক করবে।",
+          btnIdentifyMed: "ওষুধের ছবি শনাক্ত করুন",
+          btnIdentifyMedDemo: "ডেমো ওষুধের ছবি দেখুন",
+          loading: "ওষুধ শনাক্ত করা ও অ্যালার্জি চেক করা হচ্ছে…",
+          pickFile: "ওষুধের একটি JPG/PNG ছবি নির্বাচন করুন অথবা ডেমো বাটনে ক্লিক করুন।",
+          what: "এটি কী ওষুধ",
+          how: "সাধারণ ব্যবহারবিধি",
+          caution: "সতর্কতা",
+          generic: "জেনেরিক",
+          form: "ধরন",
+          noClash: "এই রোগীর নথিভুক্ত অ্যালার্জি বা চলমান ওষুধের সাথে কোনো ক্ল্যাশ পাওয়া যায়নি।",
+        },
+      };
+
+      function mc() { return COPY[lang === "bn" ? "bn" : "en"]; }
+
+      function applyMedPhotoLang() {
+        const c = mc();
+        for (const id of ["hMedPhoto", "medPhotoDesc", "btnIdentifyMed", "btnIdentifyMedDemo"]) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = c[id];
+        }
+      }
+
+      const prevApply = window.applyLang;
+      if (typeof prevApply === "function") {
+        window.applyLang = function () {
+          prevApply();
+          applyMedPhotoLang();
+        };
+      }
+      applyMedPhotoLang();
+
+      window.identifyMedPhoto = async function (useDemo) {
+        const c = mc();
+        const out = document.getElementById("medPhotoOut");
+        out.innerHTML = `<div class="muted">${esc(c.loading)}</div>`;
+        try {
+          const fd = new FormData();
+          if (!useDemo) {
+            const f = document.getElementById("medPhotoFile").files[0];
+            if (!f) {
+              toast(c.pickFile, "warn");
+              out.innerHTML = "";
+              return;
+            }
+            fd.append("image", f);
+          } else {
+            fd.append("x", "demo");
+          }
+          const d = await api("/medicines/identify-photo", { method: "POST", body: fd });
+          const suf = lang === "bn" ? "bn" : "en";
+          const memBadge = d.memory_used ? `<span class="tag memory">&lt;memory&gt; recalled</span>` : "";
+          const srcTag = `<span class="tag low">${esc(d.source || "")}</span>`;
+          if (!d.identified) {
+            out.innerHTML = `<div class="alert warn">${memBadge} ${srcTag}<br/>${esc(d["what_it_is_" + suf] || d.what_it_is_en)}</div>`;
+            return;
+          }
+          let html = `<div class="alert mem">${memBadge} ${memTag(d.memory_status)} ${srcTag}<br/>
+            <strong style="font-size:1rem;">${esc(d.name)}</strong>${d.strength ? ` (${esc(d.strength)})` : ""}<br/>
+            ${d.generic ? `<span><strong>${esc(c.generic)}:</strong> ${esc(d.generic)}</span> ` : ""}
+            ${d.form ? `<span>· <strong>${esc(c.form)}:</strong> ${esc(d.form)}</span>` : ""}
+            <hr style="border:none;border-top:1px solid #c7d2fe;margin:8px 0;" />
+            <div><strong>${esc(c.what)}:</strong> ${esc(d["what_it_is_" + suf] || d.what_it_is_en)}</div>
+            <div style="margin-top:4px;"><strong>${esc(c.how)}:</strong> ${esc(d["how_to_use_" + suf] || d.how_to_use_en)}</div>
+            ${(d["caution_" + suf] || d.caution_en) ? `<div style="margin-top:4px;"><strong>${esc(c.caution)}:</strong> ${esc(d["caution_" + suf] || d.caution_en)}</div>` : ""}
+            <div class="muted" style="margin-top:6px;">${esc((d.disclaimer && d.disclaimer[suf]) || (d.disclaimer && d.disclaimer.en) || "")}</div>
+          </div>`;
+          const warns = d.warnings || [];
+          if (warns.length) {
+            for (const w of warns) {
+              const cls = w.severity === "high" ? "danger" : "warn";
+              html += `<div class="alert ${cls}"><span class="tag ${esc(w.severity)}">${esc(w.type)}</span>${esc(w["message_" + suf] || w.message_en)}</div>`;
+            }
+          } else {
+            html += `<div class="alert ok">${esc(c.noClash)}</div>`;
+          }
+          out.innerHTML = html;
+        } catch (e) {
+          out.innerHTML = `<div class="alert danger">${esc(e.message)}</div>`;
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

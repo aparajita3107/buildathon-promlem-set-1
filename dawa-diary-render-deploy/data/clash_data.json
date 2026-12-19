@@ -1,0 +1,290 @@
+{
+ "_note": "TEST DATA knowledge table for the demo. Not a complete drug database; a pharmacist/clinician must review before real use.",
+ "generics": {
+  "paracetamol": "analgesic",
+  "amoxicillin": "penicillin",
+  "ampicillin": "penicillin",
+  "penicillin": "penicillin",
+  "cloxacillin": "penicillin",
+  "metformin": "biguanide",
+  "glimepiride": "sulfonylurea",
+  "amlodipine": "calcium_channel_blocker",
+  "losartan": "arb",
+  "atenolol": "beta_blocker",
+  "pantoprazole": "ppi",
+  "omeprazole": "ppi",
+  "ibuprofen": "nsaid",
+  "diclofenac": "nsaid",
+  "naproxen": "nsaid",
+  "aspirin": "salicylate",
+  "azithromycin": "macrolide",
+  "clarithromycin": "macrolide",
+  "cefixime": "cephalosporin",
+  "cephalexin": "cephalosporin",
+  "ciprofloxacin": "fluoroquinolone",
+  "sulfamethoxazole": "sulfonamide",
+  "cetirizine": "antihistamine",
+  "loratadine": "antihistamine",
+  "atorvastatin": "statin",
+  "simvastatin": "statin",
+  "warfarin": "anticoagulant",
+  "levothyroxine": "thyroid",
+  "salbutamol": "bronchodilator",
+  "domperidone": "antiemetic",
+  "ondansetron": "antiemetic",
+  "montelukast": "leukotriene_blocker",
+  "alcohol-syrup": "alcohol_syrup"
+ },
+ "brands": {
+  "crocin": [
+   "paracetamol"
+  ],
+  "dolo": [
+   "paracetamol"
+  ],
+  "calpol": [
+   "paracetamol"
+  ],
+  "metacin": [
+   "paracetamol"
+  ],
+  "augmentin": [
+   "amoxicillin"
+  ],
+  "mox": [
+   "amoxicillin"
+  ],
+  "novamox": [
+   "amoxicillin"
+  ],
+  "co-amoxiclav": [
+   "amoxicillin"
+  ],
+  "amoxyclav": [
+   "amoxicillin"
+  ],
+  "brufen": [
+   "ibuprofen"
+  ],
+  "combiflam": [
+   "ibuprofen",
+   "paracetamol"
+  ],
+  "voveran": [
+   "diclofenac"
+  ],
+  "azithral": [
+   "azithromycin"
+  ],
+  "zithromax": [
+   "azithromycin"
+  ],
+  "klacid": [
+   "clarithromycin"
+  ],
+  "zifi": [
+   "cefixime"
+  ],
+  "cifran": [
+   "ciprofloxacin"
+  ],
+  "septran": [
+   "sulfamethoxazole"
+  ],
+  "bactrim": [
+   "sulfamethoxazole"
+  ],
+  "cotrimoxazole": [
+   "sulfamethoxazole"
+  ],
+  "zyrtec": [
+   "cetirizine"
+  ],
+  "glycomet": [
+   "metformin"
+  ],
+  "amlokind": [
+   "amlodipine"
+  ],
+  "pan": [
+   "pantoprazole"
+  ],
+  "pantocid": [
+   "pantoprazole"
+  ],
+  "atorva": [
+   "atorvastatin"
+  ],
+  "lipitor": [
+   "atorvastatin"
+  ],
+  "zocor": [
+   "simvastatin"
+  ],
+  "coumadin": [
+   "warfarin"
+  ],
+  "ecosprin": [
+   "aspirin"
+  ],
+  "disprin": [
+   "aspirin"
+  ],
+  "thyronorm": [
+   "levothyroxine"
+  ],
+  "ventolin": [
+   "salbutamol"
+  ]
+ },
+ "interactions": [
+  {
+   "a": "warfarin",
+   "b": "aspirin",
+   "severity": "high",
+   "reason": {
+    "en": "together they may raise the chance of bleeding",
+    "hi": "साथ लेने पर ख़ून बहने का जोखिम बढ़ सकता है",
+    "bn": "একসাথে নিলে রক্তপাতের ঝুঁকি বাড়তে পারে"
+   }
+  },
+  {
+   "a": "warfarin",
+   "b": "class:nsaid",
+   "severity": "high",
+   "reason": {
+    "en": "together they may raise the chance of bleeding",
+    "hi": "साथ लेने पर ख़ून बहने का जोखिम बढ़ सकता है",
+    "bn": "একসাথে নিলে রক্তপাতের ঝুঁকি বাড়তে পারে"
+   }
+  },
+  {
+   "a": "ibuprofen",
+   "b": "aspirin",
+   "severity": "medium",
+   "reason": {
+    "en": "both can upset the stomach and may raise the chance of bleeding",
+    "hi": "दोनों पेट में जलन कर सकती हैं और ख़ून बहने का जोखिम बढ़ा सकती हैं",
+    "bn": "দুটোই পেটে সমস্যা করতে পারে এবং রক্তপাতের ঝুঁকি বাড়াতে পারে"
+   }
+  },
+  {
+   "a": "metformin",
+   "b": "alcohol-syrup",
+   "severity": "low",
+   "reason": {
+    "en": "alcohol in some syrups may affect how metformin works",
+    "hi": "कुछ सिरप में मौजूद अल्कोहल मेटफ़ॉर्मिन के असर को प्रभावित कर सकता है",
+    "bn": "কিছু সিরাপে থাকা অ্যালকোহল মেটফর্মিনের কাজে প্রভাব ফেলতে পারে"
+   }
+  },
+  {
+   "a": "amlodipine",
+   "b": "simvastatin",
+   "severity": "medium",
+   "reason": {
+    "en": "amlodipine may raise the level of simvastatin in the blood",
+    "hi": "एम्लोडिपिन ख़ून में सिमवास्टैटिन का स्तर बढ़ा सकती है",
+    "bn": "অ্যামলোডিপিন রক্তে সিমভাস্ট্যাটিনের মাত্রা বাড়াতে পারে"
+   }
+  },
+  {
+   "a": "clarithromycin",
+   "b": "atorvastatin",
+   "severity": "medium",
+   "reason": {
+    "en": "clarithromycin may raise the level of atorvastatin in the blood",
+    "hi": "क्लैरिथ्रोमाइसिन ख़ून में एटोरवास्टैटिन का स्तर बढ़ा सकती है",
+    "bn": "ক্ল্যারিথ্রোমাইসিন রক্তে অ্যাটোরভাস্ট্যাটিনের মাত্রা বাড়াতে পারে"
+   }
+  },
+  {
+   "a": "class:nsaid",
+   "b": "amlodipine",
+   "severity": "medium",
+   "reason": {
+    "en": "pain-relief medicines like this may reduce the effect of blood pressure medicines",
+    "hi": "इस तरह की दर्द की दवाएँ ब्लड प्रेशर की दवा का असर कम कर सकती हैं",
+    "bn": "এই ধরনের ব্যথার ওষুধ রক্তচাপের ওষুধের কাজ কমাতে পারে"
+   }
+  }
+ ],
+ "allergy_links": [
+  {
+   "keywords": [
+    "penicillin"
+   ],
+   "classes": [
+    "penicillin"
+   ],
+   "severity": "high"
+  },
+  {
+   "keywords": [
+    "penicillin"
+   ],
+   "classes": [
+    "cephalosporin"
+   ],
+   "severity": "medium"
+  },
+  {
+   "keywords": [
+    "sulfa",
+    "sulpha",
+    "sulfonamide"
+   ],
+   "classes": [
+    "sulfonamide"
+   ],
+   "severity": "high"
+  },
+  {
+   "keywords": [
+    "aspirin",
+    "salicylate"
+   ],
+   "classes": [
+    "salicylate"
+   ],
+   "severity": "high"
+  },
+  {
+   "keywords": [
+    "aspirin",
+    "salicylate"
+   ],
+   "classes": [
+    "nsaid"
+   ],
+   "severity": "medium"
+  },
+  {
+   "keywords": [
+    "nsaid",
+    "painkiller"
+   ],
+   "classes": [
+    "nsaid"
+   ],
+   "severity": "high"
+  },
+  {
+   "keywords": [
+    "nsaid",
+    "painkiller"
+   ],
+   "classes": [
+    "salicylate"
+   ],
+   "severity": "medium"
+  }
+ ],
+ "critical_generics": [
+  "warfarin",
+  "insulin",
+  "metformin",
+  "amlodipine",
+  "digoxin"
+ ]
+}

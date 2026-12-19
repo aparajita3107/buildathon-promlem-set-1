@@ -1,0 +1,675 @@
+{
+ "_note": "TEST DATA ONLY - copied from the frontend demo database.",
+ "profiles": [
+  {
+   "id": "pat-papa",
+   "nickname": "Papa",
+   "name": "Rajesh Sharma (Test)",
+   "relation": "Father",
+   "age": 64,
+   "bloodGroup": "B+",
+   "avatarEmoji": "👴",
+   "emergencyContactName": "Amit Sharma (Son)",
+   "emergencyContactPhone": "+91 90000 12345",
+   "primaryDoctorName": "Dr. Anirban Sen",
+   "primaryDoctorPhone": "+91 90000 54321",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "emergencyVisibility": {
+    "showName": true,
+    "showAge": true,
+    "showBloodGroup": true,
+    "showAllergies": true,
+    "showCriticalMedicines": true,
+    "showEmergencyContact": true,
+    "showDoctor": true
+   }
+  },
+  {
+   "id": "pat-mummy",
+   "nickname": "Mummy",
+   "name": "Sunita Sharma (Test)",
+   "relation": "Mother",
+   "age": 59,
+   "bloodGroup": "O+",
+   "avatarEmoji": "👩",
+   "emergencyContactName": "Rajesh Sharma",
+   "emergencyContactPhone": "+91 90000 12346",
+   "primaryDoctorName": "Dr. Priya Chatterjee",
+   "primaryDoctorPhone": "+91 90000 67890",
+   "hospitalName": "Bengal Medical Centre, Kolkata",
+   "emergencyVisibility": {
+    "showName": true,
+    "showAge": true,
+    "showBloodGroup": true,
+    "showAllergies": true,
+    "showCriticalMedicines": true,
+    "showEmergencyContact": true,
+    "showDoctor": true
+   }
+  },
+  {
+   "id": "pat-dadi",
+   "nickname": "Dadi",
+   "name": "Kamla Devi (Test)",
+   "relation": "Grandmother",
+   "age": 82,
+   "bloodGroup": "A+",
+   "avatarEmoji": "👵",
+   "emergencyContactName": "Rajesh Sharma",
+   "emergencyContactPhone": "+91 90000 12347",
+   "primaryDoctorName": "Dr. Subrata Roy",
+   "primaryDoctorPhone": "+91 90000 98765",
+   "hospitalName": "Sunrise Heart Clinic, Kolkata",
+   "emergencyVisibility": {
+    "showName": true,
+    "showAge": true,
+    "showBloodGroup": true,
+    "showAllergies": true,
+    "showCriticalMedicines": true,
+    "showEmergencyContact": true,
+    "showDoctor": true
+   }
+  }
+ ],
+ "allergies": [
+  {
+   "id": "alg-1",
+   "patientId": "pat-papa",
+   "name": "Penicillin",
+   "category": "Medicine",
+   "severity": "Severe"
+  },
+  {
+   "id": "alg-2",
+   "patientId": "pat-papa",
+   "name": "Peanuts",
+   "category": "Food",
+   "severity": "Moderate"
+  },
+  {
+   "id": "alg-3",
+   "patientId": "pat-papa",
+   "name": "Dust",
+   "category": "Dust/Environment",
+   "severity": "Mild"
+  },
+  {
+   "id": "alg-4",
+   "patientId": "pat-mummy",
+   "name": "Sulfa Drugs",
+   "category": "Medicine",
+   "severity": "Severe"
+  },
+  {
+   "id": "alg-5",
+   "patientId": "pat-mummy",
+   "name": "Peanuts",
+   "category": "Food",
+   "severity": "Moderate"
+  },
+  {
+   "id": "alg-6",
+   "patientId": "pat-dadi",
+   "name": "Dust",
+   "category": "Dust/Environment",
+   "severity": "Moderate"
+  }
+ ],
+ "medicines": [
+  {
+   "id": "med-1",
+   "patientId": "pat-papa",
+   "name": "Metformin 500mg",
+   "dose": "1 tablet after meal",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": true
+   },
+   "times": {
+    "morning": "08:00",
+    "night": "21:00"
+   },
+   "totalDays": 30,
+   "currentDay": 18,
+   "startDate": "2026-12-01",
+   "status": "active",
+   "doctorName": "Dr. Priya Chatterjee",
+   "hospitalName": "Bengal Medical Centre, Kolkata",
+   "critical": true,
+   "todayDoses": {
+    "morning": "pending",
+    "night": "pending"
+   },
+   "missedCount": 1
+  },
+  {
+   "id": "med-2",
+   "patientId": "pat-papa",
+   "name": "Amlodipine 5mg",
+   "dose": "1 tablet",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": false
+   },
+   "times": {
+    "morning": "08:00"
+   },
+   "totalDays": 30,
+   "currentDay": 28,
+   "startDate": "2026-11-21",
+   "status": "active",
+   "doctorName": "Dr. Subrata Roy",
+   "hospitalName": "Sunrise Heart Clinic, Kolkata",
+   "critical": true,
+   "todayDoses": {
+    "morning": "taken"
+   },
+   "missedCount": 0
+  },
+  {
+   "id": "med-3",
+   "patientId": "pat-papa",
+   "name": "Pantoprazole 40mg",
+   "dose": "1 capsule before breakfast",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": false
+   },
+   "times": {
+    "morning": "07:30"
+   },
+   "totalDays": 14,
+   "currentDay": 12,
+   "startDate": "2026-12-07",
+   "status": "active",
+   "doctorName": "Dr. Anirban Sen",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "critical": false,
+   "todayDoses": {
+    "morning": "missed"
+   },
+   "missedCount": 2
+  },
+  {
+   "id": "med-4",
+   "patientId": "pat-papa",
+   "name": "Paracetamol 500mg",
+   "dose": "1 tablet when fever",
+   "frequency": {
+    "morning": true,
+    "afternoon": true,
+    "night": true
+   },
+   "times": {
+    "morning": "08:00",
+    "afternoon": "14:00",
+    "night": "21:00"
+   },
+   "totalDays": 5,
+   "currentDay": 5,
+   "startDate": "2026-11-10",
+   "status": "completed",
+   "doctorName": "Dr. Anirban Sen",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "critical": false,
+   "todayDoses": {
+    "morning": "taken",
+    "afternoon": "taken",
+    "night": "taken"
+   },
+   "missedCount": 0
+  },
+  {
+   "id": "med-5",
+   "patientId": "pat-papa",
+   "name": "Amoxicillin 250mg",
+   "dose": "1 capsule",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": true
+   },
+   "times": {
+    "morning": "08:00",
+    "night": "21:00"
+   },
+   "totalDays": 7,
+   "currentDay": 2,
+   "startDate": "2026-10-15",
+   "status": "stopped",
+   "stopReason": "Doctor told me to stop (Penicillin allergy check)",
+   "doctorName": "Dr. Anirban Sen",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "critical": false,
+   "todayDoses": {},
+   "missedCount": 0
+  },
+  {
+   "id": "med-6",
+   "patientId": "pat-mummy",
+   "name": "Pantoprazole 40mg",
+   "dose": "1 capsule before breakfast",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": false
+   },
+   "times": {
+    "morning": "08:00"
+   },
+   "totalDays": 10,
+   "currentDay": 4,
+   "startDate": "2026-12-15",
+   "status": "active",
+   "doctorName": "Dr. Priya Chatterjee",
+   "hospitalName": "Bengal Medical Centre, Kolkata",
+   "critical": false,
+   "todayDoses": {
+    "morning": "pending"
+   },
+   "missedCount": 0
+  },
+  {
+   "id": "med-7",
+   "patientId": "pat-mummy",
+   "name": "Paracetamol 500mg",
+   "dose": "1 tablet after meal",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": true
+   },
+   "times": {
+    "morning": "08:00",
+    "night": "21:00"
+   },
+   "totalDays": 3,
+   "currentDay": 3,
+   "startDate": "2026-12-01",
+   "status": "completed",
+   "doctorName": "Dr. Anirban Sen",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "critical": false,
+   "todayDoses": {
+    "morning": "taken",
+    "night": "taken"
+   },
+   "missedCount": 0
+  },
+  {
+   "id": "med-8",
+   "patientId": "pat-dadi",
+   "name": "Amlodipine 5mg",
+   "dose": "1 tablet in morning",
+   "frequency": {
+    "morning": true,
+    "afternoon": false,
+    "night": false
+   },
+   "times": {
+    "morning": "08:00"
+   },
+   "totalDays": 30,
+   "currentDay": 20,
+   "startDate": "2026-11-29",
+   "status": "active",
+   "doctorName": "Dr. Subrata Roy",
+   "hospitalName": "Sunrise Heart Clinic, Kolkata",
+   "critical": true,
+   "todayDoses": {
+    "morning": "pending"
+   },
+   "missedCount": 0
+  }
+ ],
+ "timeline": [
+  {
+   "id": "tl-1",
+   "patientId": "pat-papa",
+   "medicineId": "med-3",
+   "medicineName": "Pantoprazole 40mg",
+   "type": "started",
+   "date": "2026-12-07",
+   "doctorName": "Dr. Anirban Sen",
+   "reason": "Acidity & stomach protection"
+  },
+  {
+   "id": "tl-2",
+   "patientId": "pat-papa",
+   "medicineId": "med-1",
+   "medicineName": "Metformin 500mg",
+   "type": "dose_changed",
+   "date": "2026-12-01",
+   "doctorName": "Dr. Priya Chatterjee",
+   "reason": "Adjusted to twice daily after meals for blood sugar control"
+  },
+  {
+   "id": "tl-3",
+   "patientId": "pat-papa",
+   "medicineId": "med-2",
+   "medicineName": "Amlodipine 5mg",
+   "type": "started",
+   "date": "2026-11-21",
+   "doctorName": "Dr. Subrata Roy",
+   "reason": "Blood pressure management"
+  },
+  {
+   "id": "tl-4",
+   "patientId": "pat-papa",
+   "medicineId": "med-4",
+   "medicineName": "Paracetamol 500mg",
+   "type": "completed",
+   "date": "2026-11-15",
+   "doctorName": "Dr. Anirban Sen",
+   "reason": "5-day fever course completed"
+  },
+  {
+   "id": "tl-5",
+   "patientId": "pat-papa",
+   "medicineId": "med-5",
+   "medicineName": "Amoxicillin 250mg",
+   "type": "stopped",
+   "date": "2026-10-17",
+   "doctorName": "Dr. Anirban Sen",
+   "reason": "Doctor told me to stop (Penicillin allergy check)"
+  },
+  {
+   "id": "tl-6",
+   "patientId": "pat-mummy",
+   "medicineId": "med-6",
+   "medicineName": "Pantoprazole 40mg",
+   "type": "started",
+   "date": "2026-12-15",
+   "doctorName": "Dr. Priya Chatterjee",
+   "reason": "Morning acidity relief"
+  },
+  {
+   "id": "tl-7",
+   "patientId": "pat-dadi",
+   "medicineId": "med-8",
+   "medicineName": "Amlodipine 5mg",
+   "type": "started",
+   "date": "2026-11-29",
+   "doctorName": "Dr. Subrata Roy",
+   "reason": "Routine blood pressure control"
+  }
+ ],
+ "reports": [
+  {
+   "id": "rep-1",
+   "patientId": "pat-papa",
+   "type": "Blood Test",
+   "title": "Blood Sugar & HbA1c",
+   "hospital": "Bengal Medical Centre, Kolkata",
+   "date": "2026-12-12",
+   "notes": "Fasting sample taken at 8:15 AM.",
+   "values": [
+    {
+     "name": "Fasting Blood Sugar",
+     "value": "148",
+     "unit": "mg/dL",
+     "normalRange": "70 - 100",
+     "status": "High"
+    },
+    {
+     "name": "HbA1c",
+     "value": "7.4",
+     "unit": "%",
+     "normalRange": "4.0 - 5.6",
+     "status": "High"
+    },
+    {
+     "name": "Creatinine",
+     "value": "0.9",
+     "unit": "mg/dL",
+     "normalRange": "0.7 - 1.3",
+     "status": "Normal"
+    }
+   ]
+  },
+  {
+   "id": "rep-2",
+   "patientId": "pat-papa",
+   "type": "Blood Test",
+   "title": "CBC Blood Test",
+   "hospital": "City Care Hospital, Kolkata",
+   "date": "2026-12-05",
+   "notes": "Complete blood count ordered during fever follow-up.",
+   "values": [
+    {
+     "name": "Hemoglobin",
+     "value": "11.4",
+     "unit": "g/dL",
+     "normalRange": "13.0 - 17.0",
+     "status": "Low"
+    },
+    {
+     "name": "WBC Count",
+     "value": "11800",
+     "unit": "/cumm",
+     "normalRange": "4000 - 11000",
+     "status": "High"
+    },
+    {
+     "name": "Platelets",
+     "value": "240000",
+     "unit": "/cumm",
+     "normalRange": "150000 - 450000",
+     "status": "Normal"
+    }
+   ]
+  },
+  {
+   "id": "rep-3",
+   "patientId": "pat-papa",
+   "type": "X-Ray",
+   "title": "Chest X-Ray PA View",
+   "hospital": "City Care Hospital, Kolkata",
+   "date": "2026-11-22",
+   "notes": "Clear lung fields, no fluid seen.",
+   "values": [
+    {
+     "name": "Lung Fields",
+     "value": "Clear",
+     "unit": "-",
+     "normalRange": "Clear",
+     "status": "Normal"
+    },
+    {
+     "name": "Cardiothoracic Ratio",
+     "value": "0.48",
+     "unit": "ratio",
+     "normalRange": "< 0.50",
+     "status": "Normal"
+    }
+   ]
+  },
+  {
+   "id": "rep-4",
+   "patientId": "pat-papa",
+   "type": "Blood Test",
+   "title": "Lipid Profile",
+   "hospital": "Sunrise Heart Clinic, Kolkata",
+   "date": "2026-11-10",
+   "notes": "Fasting 12-hour lipid panel.",
+   "values": [
+    {
+     "name": "Total Cholesterol",
+     "value": "224",
+     "unit": "mg/dL",
+     "normalRange": "< 200",
+     "status": "High"
+    },
+    {
+     "name": "LDL Cholesterol",
+     "value": "142",
+     "unit": "mg/dL",
+     "normalRange": "< 100",
+     "status": "High"
+    },
+    {
+     "name": "HDL Cholesterol",
+     "value": "46",
+     "unit": "mg/dL",
+     "normalRange": "> 40",
+     "status": "Normal"
+    },
+    {
+     "name": "Triglycerides",
+     "value": "138",
+     "unit": "mg/dL",
+     "normalRange": "< 150",
+     "status": "Normal"
+    }
+   ]
+  },
+  {
+   "id": "rep-5",
+   "patientId": "pat-mummy",
+   "type": "Blood Test",
+   "title": "CBC Blood Test",
+   "hospital": "Bengal Medical Centre, Kolkata",
+   "date": "2026-12-08",
+   "values": [
+    {
+     "name": "Hemoglobin",
+     "value": "11.8",
+     "unit": "g/dL",
+     "normalRange": "12.0 - 15.5",
+     "status": "Low"
+    },
+    {
+     "name": "Platelets",
+     "value": "210000",
+     "unit": "/cumm",
+     "normalRange": "150000 - 450000",
+     "status": "Normal"
+    }
+   ]
+  },
+  {
+   "id": "rep-6",
+   "patientId": "pat-dadi",
+   "type": "Scan",
+   "title": "ECG & Echo Screening",
+   "hospital": "Sunrise Heart Clinic, Kolkata",
+   "date": "2026-11-29",
+   "values": [
+    {
+     "name": "Resting Heart Rate",
+     "value": "76",
+     "unit": "bpm",
+     "normalRange": "60 - 100",
+     "status": "Normal"
+    },
+    {
+     "name": "Ejection Fraction",
+     "value": "58",
+     "unit": "%",
+     "normalRange": "55 - 70",
+     "status": "Normal"
+    }
+   ]
+  }
+ ],
+ "visits": [
+  {
+   "id": "vis-1",
+   "patientId": "pat-papa",
+   "date": "2026-12-12",
+   "hospitalName": "Bengal Medical Centre, Kolkata",
+   "doctorName": "Dr. Priya Chatterjee",
+   "reason": "Quarterly diabetes & HbA1c review"
+  },
+  {
+   "id": "vis-2",
+   "patientId": "pat-papa",
+   "date": "2026-12-05",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "doctorName": "Dr. Anirban Sen",
+   "reason": "Mild fever, cough and acidity"
+  },
+  {
+   "id": "vis-3",
+   "patientId": "pat-papa",
+   "date": "2026-11-21",
+   "hospitalName": "Sunrise Heart Clinic, Kolkata",
+   "doctorName": "Dr. Subrata Roy",
+   "reason": "Blood pressure check & lipid review"
+  },
+  {
+   "id": "vis-4",
+   "patientId": "pat-papa",
+   "date": "2026-11-10",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "doctorName": "Dr. Anirban Sen",
+   "reason": "Seasonal viral fever"
+  },
+  {
+   "id": "vis-5",
+   "patientId": "pat-papa",
+   "date": "2026-10-15",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "doctorName": "Dr. Anirban Sen",
+   "reason": "Throat infection follow-up"
+  },
+  {
+   "id": "vis-6",
+   "patientId": "pat-mummy",
+   "date": "2026-12-15",
+   "hospitalName": "Bengal Medical Centre, Kolkata",
+   "doctorName": "Dr. Priya Chatterjee",
+   "reason": "Morning acidity and fatigue check"
+  },
+  {
+   "id": "vis-7",
+   "patientId": "pat-dadi",
+   "date": "2026-11-29",
+   "hospitalName": "Sunrise Heart Clinic, Kolkata",
+   "doctorName": "Dr. Subrata Roy",
+   "reason": "Routine cardiac and BP checkup"
+  }
+ ],
+ "appointments": [
+  {
+   "id": "apt-1",
+   "patientId": "pat-papa",
+   "doctorId": "doc-1",
+   "doctorName": "Dr. Anirban Sen",
+   "speciality": "General Physician",
+   "hospitalName": "City Care Hospital, Kolkata",
+   "date": "2026-12-22",
+   "timeSlot": "10:30 AM",
+   "reason": "Follow-up after blood test & acidity course",
+   "reminderDayBefore": true,
+   "status": "scheduled"
+  },
+  {
+   "id": "apt-2",
+   "patientId": "pat-mummy",
+   "doctorId": "doc-2",
+   "doctorName": "Dr. Priya Chatterjee",
+   "speciality": "Endocrinologist",
+   "hospitalName": "Bengal Medical Centre, Kolkata",
+   "date": "2026-12-24",
+   "timeSlot": "11:00 AM",
+   "reason": "Hemoglobin & diet review",
+   "reminderDayBefore": true,
+   "status": "scheduled"
+  }
+ ],
+ "accessLogs": [
+  {
+   "id": "log-1",
+   "patientId": "pat-papa",
+   "viewerName": "Dr. Anirban Sen",
+   "hospital": "City Care Hospital, Kolkata",
+   "viewedAt": "2026-12-12 10:15 AM",
+   "method": "OTP",
+   "status": "Expired"
+  }
+ ]
+}

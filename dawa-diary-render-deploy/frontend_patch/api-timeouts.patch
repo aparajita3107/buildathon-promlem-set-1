@@ -1,0 +1,50 @@
+--- a/src/api.ts	2026-12-18 11:53:49.603328613 +0000
++++ b/src/api.ts	2026-12-18 11:53:49.604332048 +0000
+@@ -85,6 +85,7 @@
+   patientId: string,
+   options: RequestInit = {},
+   fallbackFn: () => T | Promise<T>,
++  timeoutMs = 3500, // slow calls (AI scan / explain / summary) pass a longer value
+ ): Promise<T> {
+   if (!API_BASE_URL) {
+     setOfflineMode(true);
+@@ -101,7 +102,7 @@
+   };
+ 
+   const controller = new AbortController();
+-  const timeoutId = window.setTimeout(() => controller.abort(), 3500);
++  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
+ 
+   try {
+     const res = await fetch(`${API_BASE_URL}${path}`, {
+@@ -287,6 +288,7 @@
+     patientId,
+     { method: 'POST', body: formData },
+     () => demoBackend.scanPrescription(imagePreview),
++    30000, // a real vision-model scan takes several seconds
+   );
+ }
+ 
+@@ -407,8 +409,12 @@
+ 
+ // 8. POST /ai/explain
+ export function aiExplain(patientId: string, payload: AIExplainRequest): Promise<AIExplainResponse> {
+-  return apiFetch('/ai/explain', patientId, { method: 'POST', body: JSON.stringify(payload) }, () =>
+-    demoBackend.aiExplain(payload),
++  return apiFetch(
++    '/ai/explain',
++    patientId,
++    { method: 'POST', body: JSON.stringify(payload) },
++    () => demoBackend.aiExplain(payload),
++    15000,
+   );
+ }
+ 
+@@ -419,6 +425,7 @@
+     patientId,
+     { method: 'POST', body: JSON.stringify({ patient_id: patientId, reason }) },
+     () => demoBackend.buildDoctorSummary(patientId, reason),
++    12000,
+   );
+ }
+ 
